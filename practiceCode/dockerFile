@@ -1,0 +1,13 @@
+# 1️⃣ Use a base image with Java
+FROM openjdk:17-jdk-alpine
+
+# 2️⃣ Set working directory inside the container
+WORKDIR /app
+
+# 3️⃣ Copy your jar file into the container
+COPY target/*.jar app.jar
+
+# 4️⃣ Run the jar file when the container starts
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+EXPOSE 8082
